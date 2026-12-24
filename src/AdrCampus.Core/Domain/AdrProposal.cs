@@ -57,7 +57,7 @@ public sealed record AdrProposal(
         ? AdrLifecycleStatus.Accepted
         : FinalDecision?.Outcome == DecisionOutcome.Rejected
             ? AdrLifecycleStatus.Rejected
-            : AdrLifecycleStatus.Proposed;
+            : FinalDecision?.Outcome == DecisionOutcome.Deadlocked ? AdrLifecycleStatus.Deadlocked : AdrLifecycleStatus.Proposed;
 
     public AdrProposal Decide(DecisionOutcome outcome, MemberId deciderId, string note, DateTimeOffset decidedAtUtc)
     {
@@ -85,7 +85,7 @@ public sealed record AdrProposal(
     }
 }
 
-public enum DecisionOutcome { Accepted, Rejected }
+public enum DecisionOutcome { Accepted, Rejected, Deadlocked }
 public sealed record AdrDecision(DecisionOutcome Outcome, MemberId DeciderId, DateTimeOffset DecidedAtUtc, string Note);
 public sealed record SupersedesRelationship(AdrId TargetId, DateTimeOffset SupersededAtUtc);
 public sealed record SupersededByRelationship(AdrId ReplacementId, DateTimeOffset SupersededAtUtc);

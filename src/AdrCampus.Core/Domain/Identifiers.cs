@@ -2,6 +2,7 @@ namespace AdrCampus.Core.Domain;
 
 public readonly record struct AdrId
 {
+    [System.Text.Json.Serialization.JsonConstructor]
     public AdrId(Guid value)
     {
         if (value == Guid.Empty)
