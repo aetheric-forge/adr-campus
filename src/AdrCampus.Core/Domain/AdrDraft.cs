@@ -6,7 +6,8 @@ public enum AdrLifecycleStatus
     Proposed,
     Accepted,
     Rejected,
-    Superseded
+    Superseded,
+    Deadlocked
 }
 
 public sealed record DraftContent
